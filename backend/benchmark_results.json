@@ -1,0 +1,26 @@
+{
+    "device": "CPU",
+    "api_tests_passed": 15,
+    "warmup_requests": 100,
+    "benchmark_requests": 200,
+    "backend_processing": {
+        "minimum_ms": 0.3316,
+        "maximum_ms": 2.4495,
+        "mean_ms": 0.8837,
+        "median_ms": 0.8614,
+        "p95_ms": 1.3077,
+        "p99_ms": 1.6163
+    },
+    "http_round_trip": {
+        "minimum_ms": 2.6607,
+        "maximum_ms": 31.2728,
+        "mean_ms": 15.2331,
+        "median_ms": 16.5008,
+        "p95_ms": 26.8284,
+        "p99_ms": 28.7954
+    },
+    "frontend_timeout_ms": 80,
+    "requests_under_80ms": 200,
+    "requests_at_or_above_80ms": 0,
+    "under_timeout_percent": 100.0
+}
