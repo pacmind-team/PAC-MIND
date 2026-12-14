@@ -699,3 +699,299 @@ kbd {
     }
 
 }
+
+/* ==========================================
+   PAC-MIND GAMEPLAY SCREEN
+========================================== */
+
+#three-game-view {
+    position: fixed;
+    inset: 0;
+    z-index: 30;
+
+    flex-direction: column;
+    align-items: center;
+
+    padding: 24px 32px 16px;
+    box-sizing: border-box;
+
+    background: radial-gradient(
+        ellipse at center,
+        #140b30,
+        #050311 75%
+    );
+
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+.play-hud {
+    width: 100%;
+    max-width: 1100px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 15px;
+    flex-shrink: 0;
+}
+
+.play-stat {
+    min-width: 110px;
+
+    padding: 10px 20px;
+
+    border: 1px solid #9333ea;
+    border-radius: 12px;
+
+    background: #120a25;
+
+    box-shadow:
+        0 0 15px #9333ea33;
+
+    text-align: center;
+}
+
+.play-stat span {
+    display: block;
+
+    color: #c084fc;
+
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-bottom: 5px;
+}
+
+.play-stat strong {
+    color: #ffdd00;
+
+    font-size: 22px;
+    font-weight: 800;
+}
+
+#play-lives {
+    color: #ff3568;
+}
+
+#play-pause {
+    padding: 15px 22px;
+
+    background: #1c1038;
+    border: 1px solid #a855f7;
+    border-radius: 10px;
+
+    color: white;
+    font-weight: bold;
+    letter-spacing: 2px;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+#play-pause:hover {
+    background: #6b21a8;
+
+    box-shadow:
+        0 0 20px #a855f7;
+}
+
+#play-renderer {
+    flex: 1;
+    min-height: 0;
+
+    width: 100%;
+    max-width: 1100px;
+
+    overflow: hidden;
+
+    margin: 12px 0;
+    border-radius: 14px;
+
+    border: 1px solid #302060;
+}
+
+#play-renderer canvas {
+    display: block;
+}
+
+.play-ai-panel {
+    width: 100%;
+    max-width: 1100px;
+
+    flex-shrink: 0;
+
+    padding: 12px 20px;
+
+    box-sizing: border-box;
+
+    border: 1px solid #007bff;
+    border-radius: 12px;
+
+    background: #081325;
+
+    box-shadow:
+        0 0 18px #007bff33;
+}
+
+.play-ai-title {
+    color: #00d9ff;
+
+    font-size: 12px;
+    font-weight: bold;
+
+    letter-spacing: 2px;
+
+    margin-bottom: 12px;
+}
+
+.play-ai-stats {
+    display: flex;
+
+    justify-content: space-between;
+    gap: 15px;
+
+    flex-wrap: wrap;
+}
+
+.play-ai-stats span {
+    display: block;
+
+    color: #8a9bb8;
+
+    font-size: 10px;
+    letter-spacing: 1px;
+
+    margin-bottom: 5px;
+}
+
+.play-ai-stats strong {
+    color: #ffffff;
+
+    font-size: 14px;
+}
+
+#play-ai-status {
+    color: #42ff9c;
+}
+
+#play-prediction {
+    color: #ffdd00;
+}
+
+.play-controls {
+    margin-top: 12px;
+
+    color: #a78bca;
+
+    font-size: 10px;
+    letter-spacing: 2px;
+
+    text-align: center;
+}
+
+@media (max-width: 700px) {
+
+    #three-game-view {
+        padding: 10px;
+    }
+
+    .play-hud {
+        gap: 5px;
+        flex-wrap: wrap;
+    }
+
+    .play-stat {
+        min-width: 55px;
+        padding: 8px;
+    }
+
+    .play-stat strong {
+        font-size: 14px;
+    }
+
+    #play-pause {
+        padding: 10px;
+        font-size: 10px;
+    }
+
+    .play-ai-stats strong {
+        font-size: 12px;
+    }
+}
+
+/* LIFE LOST ANIMATION */
+
+#life-lost-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 100;
+
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(5, 3, 17, 0.85);
+    backdrop-filter: blur(5px);
+}
+
+.life-lost-content {
+    text-align: center;
+    animation: lifeLostAppear 0.3s ease-out;
+}
+
+.life-lost-content h1 {
+    color: #ff3568;
+    font-size: clamp(36px, 6vw, 72px);
+    font-weight: 900;
+    letter-spacing: 6px;
+
+    text-shadow:
+        0 0 20px #ff3568,
+        0 0 40px #ff356866;
+
+    margin-bottom: 20px;
+}
+
+.remaining-hearts {
+    color: #ff3568;
+    font-size: 45px;
+    letter-spacing: 10px;
+}
+
+.life-lost-content p {
+    color: white;
+    font-size: 15px;
+    letter-spacing: 4px;
+    margin: 20px 0;
+}
+
+.life-lost-content h2 {
+    color: #ffdd00;
+    font-size: 30px;
+    letter-spacing: 5px;
+
+    animation: readyBlink 0.6s infinite alternate;
+}
+
+@keyframes lifeLostAppear {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes readyBlink {
+    from {
+        opacity: 0.5;
+    }
+
+    to {
+        opacity: 1;
+    }
+}

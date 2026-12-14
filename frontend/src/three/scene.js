@@ -78,7 +78,7 @@ scene.add(blueLight);
 const pacman = createPacman(2.1);
 
 pacman.position.set(-9, 0, 0);
-pacman.rotation.set(0, 0, 0);
+pacman.rotation.set(0, Math.PI, 0);
 
 scene.add(pacman);
 
@@ -221,7 +221,7 @@ function animate(time = 0) {
 
     // Preserve corrected facing direction
 
-    pacman.rotation.set(0, 0, 0);
+    pacman.rotation.set(0, Math.PI, 0);
 
     // Ghost floating animation
 
