@@ -239,9 +239,9 @@ function initializeScene() {
         150
     );
 
-    camera.position.set(0, 23, 13);
+    camera.position.set(0, 26, 13);
 camera.lookAt(0, 0, 0);
-camera.zoom = 1.25;
+camera.zoom = 1.15;
 camera.updateProjectionMatrix();
 
     renderer = new THREE.WebGLRenderer({
