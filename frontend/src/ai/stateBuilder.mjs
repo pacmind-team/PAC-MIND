@@ -126,7 +126,7 @@ export function buildPredictionState(aiInput, gameState) {
     junctionId: aiInput.junctionId,
     legalDirections,
     currentDirection: aiInput.currentDirection,
-    recentDirections: [...(aiInput.recentDirections || [])],
+    recentDirections: [...(aiInput.recentDirections || [])].slice(-3),
     perDirection,
   };
 }
