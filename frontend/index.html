@@ -1,0 +1,120 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#070514">
+
+    <title>PAC-MIND | The Maze Learns You</title>
+
+    <link rel="stylesheet" href="/src/ui/style.css">
+</head>
+
+<body>
+
+    <div id="game-canvas"></div>
+
+    <div class="neon-frame"></div>
+    <div class="background-grid"></div>
+
+    <main id="home-screen" class="screen">
+
+        <div class="eyebrow">
+            THE NEXT GENERATION OF ARCADE
+        </div>
+
+        <!-- Brain circuit logo -->
+        <div class="brain-logo">
+            <svg viewBox="0 0 120 100" fill="none"
+                 xmlns="http://www.w3.org/2000/svg">
+
+                <defs>
+                    <linearGradient id="brainGradient">
+                        <stop offset="0%" stop-color="#C45AFF"/>
+                        <stop offset="100%" stop-color="#00E5FF"/>
+                    </linearGradient>
+                </defs>
+
+                <g stroke="url(#brainGradient)"
+                   stroke-width="3.5"
+                   stroke-linecap="round"
+                   stroke-linejoin="round">
+
+                    <path d="M60 20
+                        C50 5 30 12 27 27
+                        C10 29 7 49 18 59
+                        C12 76 32 91 45 80
+                        C50 94 60 85 60 74 V20Z"/>
+
+                    <path d="M60 20
+                        C70 5 90 12 93 27
+                        C110 29 113 49 102 59
+                        C108 76 88 91 75 80
+                        C70 94 60 85 60 74"/>
+
+                    <path d="M34 34 V48 H47 V65"/>
+                    <path d="M23 62 H36 V72"/>
+                    <path d="M86 34 V48 H73 V65"/>
+                    <path d="M97 62 H84 V72"/>
+
+                    <circle cx="34" cy="30" r="4"/>
+                    <circle cx="47" cy="69" r="4"/>
+                    <circle cx="86" cy="30" r="4"/>
+                    <circle cx="73" cy="69" r="4"/>
+
+                </g>
+            </svg>
+        </div>
+
+        <h1 class="game-title">
+            PAC<span>-MIND</span>
+        </h1>
+
+        <p class="tagline">
+            THE MAZE LEARNS YOU.
+        </p>
+
+        <p class="description">
+            3D Pac-Man with an AI Brain
+        </p>
+
+        <div class="menu">
+
+            <button id="play-btn" class="primary-btn">
+                ▶ PLAY GAME
+            </button>
+
+            <button id="difficulty-btn" class="secondary-btn">
+                SELECT DIFFICULTY
+            </button>
+
+            <button id="instructions-btn" class="secondary-btn">
+                HOW IT WORKS
+            </button>
+
+            <button id="about-btn" class="secondary-btn">
+                ABOUT
+            </button>
+
+        </div>
+
+        <div class="technology">
+            <span class="status-dot"></span>
+            BUILT WITH INTEL OPENVINO
+        </div>
+
+        <div class="event-label">
+            GAME FOR GOOD 2026
+        </div>
+
+    </main>
+
+   <script type="module" src="/src/three/scene.js"></script>
+<script type="module" src="/src/ui/screens.js"></script>
+<script type="module" src="/src/three/gameScene.js"></script>
+
+</body>
+</html>
