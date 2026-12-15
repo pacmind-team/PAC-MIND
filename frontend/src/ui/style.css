@@ -1,0 +1,997 @@
+
+:root {
+    --background: #070514;
+    --yellow: #ffda00;
+    --purple: #a855f7;
+    --cyan: #00e5ff;
+    --blue: #0066ff;
+    --white: #f8f7ff;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    background: radial-gradient(
+        ellipse at center,
+        #27104d 0%,
+        #100923 45%,
+        #070514 85%
+    );
+    color: var(--white);
+    font-family: "Segoe UI", Arial, sans-serif;
+    overflow-x: hidden;
+}
+
+#game-canvas {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* Neon arcade frame */
+
+.neon-frame {
+    position: fixed;
+    inset: 18px;
+    border: 2px solid #9b45ff;
+    border-radius: 32px;
+    box-shadow:
+        0 0 20px #a855f780,
+        inset 0 0 25px #0066ff40;
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* Futuristic floor */
+
+.background-grid {
+    position: fixed;
+    bottom: -30%;
+    left: -50%;
+    width: 200%;
+    height: 75%;
+    background-image:
+        linear-gradient(#8a3ffc35 1px, transparent 1px),
+        linear-gradient(90deg, #8a3ffc35 1px, transparent 1px);
+    background-size: 50px 50px;
+    transform: perspective(400px) rotateX(55deg);
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Main screen */
+
+.screen {
+    position: relative;
+    z-index: 2;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 35px;
+    pointer-events: none;
+}
+
+.eyebrow {
+    color: #c084fc;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 5px;
+    margin-bottom: 15px;
+}
+
+/* Animated brain logo */
+
+.brain-logo {
+    width: 100px;
+    height: 90px;
+    margin-bottom: 10px;
+    filter: drop-shadow(0 0 15px #a855f7);
+    animation: brainFloat 3s ease-in-out infinite;
+}
+
+.brain-logo svg {
+    width: 100%;
+    height: 100%;
+}
+
+/* Game title */
+
+.game-title {
+    font-size: clamp(55px, 10vw, 125px);
+    font-weight: 1000;
+    font-style: italic;
+    letter-spacing: -5px;
+    line-height: 1.05;
+    color: var(--yellow);
+    text-shadow:
+        0 0 15px #ffda0070,
+        0 0 40px #ffda0040,
+        0 6px 0 #8d5400;
+}
+
+.game-title span {
+    color: #b65aff;
+    text-shadow:
+        0 0 15px #a855f780,
+        0 0 40px #a855f750,
+        0 6px 0 #53218c;
+}
+
+.tagline {
+    color: var(--cyan);
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 5px;
+    margin-top: 18px;
+}
+
+.description {
+    color: #c9c0e4;
+    font-size: 17px;
+    margin: 12px 0 30px;
+}
+
+/* Menu buttons */
+
+.menu {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: min(330px, 85vw);
+    pointer-events: auto;
+}
+
+button {
+    font-family: inherit;
+    font-weight: 800;
+    font-size: 14px;
+    letter-spacing: 1px;
+    padding: 15px 22px;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.primary-btn {
+    background: linear-gradient(
+        135deg,
+        #fff48a,
+        #ffda00,
+        #ffaa00
+    );
+    color: #171000;
+    border: 2px solid #fff4a0;
+    box-shadow:
+        0 0 20px #ffda0060,
+        inset 0 2px 8px #ffffff60;
+}
+
+.primary-btn:hover {
+    transform: scale(1.06);
+    box-shadow: 0 0 40px #ffda00a0;
+}
+
+.secondary-btn {
+    background: linear-gradient(
+        135deg,
+        #251040cc,
+        #100923cc
+    );
+    border: 1px solid #a855f7;
+    color: #f8efff;
+    box-shadow: 0 0 12px #a855f730;
+    backdrop-filter: blur(12px);
+}
+
+.secondary-btn:hover {
+    background: #57258b;
+    transform: translateY(-3px);
+    box-shadow: 0 0 25px #a855f780;
+}
+
+button:focus-visible {
+    outline: 3px solid var(--cyan);
+    outline-offset: 4px;
+}
+
+/* Technology label */
+
+.technology {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-top: 28px;
+    color: #a8b6d9;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #00e5ff;
+    box-shadow: 0 0 12px #00e5ff;
+}
+
+.event-label {
+    margin-top: 12px;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: #81749e;
+}
+
+/* Animations */
+
+@keyframes brainFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px);
+        filter: drop-shadow(0 0 22px #00e5ff);
+    }
+}
+
+@media (max-width: 600px) {
+    .game-title {
+        letter-spacing: -2px;
+    }
+
+    .eyebrow {
+        letter-spacing: 2px;
+    }
+
+    .tagline {
+        font-size: 11px;
+        letter-spacing: 3px;
+    }
+
+    .neon-frame {
+        inset: 8px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* Premium arcade improvements */
+
+#game-canvas {
+    z-index: 1;
+}
+
+.background-grid {
+    z-index: 0;
+}
+
+.neon-frame {
+    z-index: 3;
+    border-color: #a855f7;
+    box-shadow:
+        0 0 15px #a855f780,
+        0 0 40px #0066ff35,
+        inset 0 0 35px #a855f730;
+}
+
+.screen {
+    padding: 24px;
+    gap: 0;
+}
+
+.game-title {
+    font-size: clamp(48px, 8vw, 110px);
+}
+
+.brain-logo {
+    width: 85px;
+    height: 75px;
+}
+
+.menu {
+    width: min(300px, 85vw);
+    gap: 10px;
+}
+
+.menu button {
+    padding: 12px 20px;
+}
+
+.description {
+    margin-bottom: 22px;
+}
+
+.technology {
+    margin-top: 20px;
+}
+
+@media (max-height: 750px) {
+    .screen {
+        padding: 18px;
+    }
+
+    .eyebrow {
+        margin-bottom: 5px;
+    }
+
+    .brain-logo {
+        width: 70px;
+        height: 60px;
+        margin-bottom: 4px;
+    }
+
+    .game-title {
+        font-size: clamp(48px, 8vw, 90px);
+    }
+
+    .tagline {
+        margin-top: 10px;
+    }
+
+    .description {
+        margin: 8px 0 18px;
+    }
+
+    .menu {
+        gap: 8px;
+    }
+
+    .menu button {
+        padding: 10px 20px;
+    }
+
+    .technology {
+        margin-top: 15px;
+    }
+}
+
+/* ==========================================
+   ADDITIONAL ARCADE SCREENS
+   ========================================== */
+
+.sub-screen[hidden] {
+    display: none !important;
+}
+
+.sub-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 24px;
+    overflow-y: auto;
+    background: rgba(5, 3, 15, 0.76);
+    backdrop-filter: blur(9px);
+    box-sizing: border-box;
+}
+
+.arcade-panel {
+    width: min(500px, 100%);
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 28px;
+    box-sizing: border-box;
+    text-align: center;
+    color: white;
+    border: 1px solid #a855f7;
+    border-radius: 24px;
+    background: linear-gradient(
+        145deg,
+        #21103d,
+        #0b0718 75%
+    );
+    box-shadow:
+        0 0 25px #a855f755,
+        inset 0 0 30px #a855f715;
+
+    animation: panelEntrance 0.3s ease;
+}
+
+@keyframes panelEntrance {
+    from {
+        opacity: 0;
+        transform: translateY(15px) scale(0.96);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.panel-icon {
+    font-size: 38px;
+    margin-bottom: 10px;
+    filter: drop-shadow(0 0 12px #a855f7);
+}
+
+.panel-title {
+    font-size: clamp(22px, 4vw, 32px);
+    font-weight: 900;
+    color: #c084fc;
+    text-shadow: 0 0 15px #a855f7;
+    margin: 8px 0;
+    letter-spacing: 2px;
+}
+
+.panel-subtitle {
+    color: #a89bbf;
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin: 12px 0 20px;
+}
+
+
+/* ==========================================
+   DIFFICULTY CARDS
+   ========================================== */
+
+.difficulty-panel {
+    width: min(680px, 100%);
+}
+
+.difficulty-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin: 28px 0;
+}
+
+.difficulty-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 24px 8px;
+    min-height: 150px;
+    border-radius: 16px;
+    border: 1px solid currentColor;
+    background: rgba(10, 6, 24, 0.85);
+    cursor: pointer;
+    transition: 0.25s ease;
+    font-family: inherit;
+}
+
+.difficulty-card.easy {
+    color: #39ff88;
+}
+
+.difficulty-card.medium {
+    color: #ffd500;
+}
+
+.difficulty-card.hard {
+    color: #ff4567;
+}
+
+.difficulty-card strong {
+    font-size: 18px;
+    font-weight: 900;
+}
+
+.difficulty-stars {
+    font-size: 24px;
+    letter-spacing: 2px;
+}
+
+.difficulty-card small {
+    color: #c9bedb;
+    font-size: 11px;
+}
+
+.difficulty-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 18px currentColor;
+}
+
+.difficulty-card.selected {
+    border-width: 2px;
+    box-shadow:
+        0 0 18px currentColor,
+        inset 0 0 20px #ffffff12;
+    background: #ffffff10;
+}
+
+
+/* ==========================================
+   PANEL BUTTONS
+   ========================================== */
+
+.panel-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: min(300px, 100%);
+    margin: 24px auto 0;
+}
+
+.arcade-panel .primary-btn,
+.arcade-panel .secondary-btn {
+    width: 100%;
+    min-height: 44px;
+    padding: 12px 18px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: 800;
+    transition: 0.2s ease;
+}
+
+.arcade-panel .primary-btn {
+    background: linear-gradient(
+        110deg,
+        #fff477,
+        #ffbf00
+    );
+    color: #170d00;
+    border: 1px solid #fff2a0;
+    box-shadow: 0 0 18px #ffcc0055;
+}
+
+.arcade-panel .secondary-btn {
+    background: #1a0e30;
+    color: #f5eaff;
+    border: 1px solid #a855f7;
+}
+
+.arcade-panel .primary-btn:hover,
+.arcade-panel .secondary-btn:hover {
+    transform: scale(1.025);
+    filter: brightness(1.2);
+}
+
+
+/* ==========================================
+   INSTRUCTIONS AND ABOUT
+   ========================================== */
+
+.info-card {
+    background: #ffffff06;
+    border: 1px solid #a855f733;
+    border-radius: 12px;
+    padding: 14px;
+    margin: 12px 0;
+    text-align: left;
+}
+
+.info-card h3 {
+    font-size: 13px;
+    color: #00e5ff;
+    letter-spacing: 1px;
+    margin: 0 0 8px;
+}
+
+.info-card p,
+.about-description {
+    font-size: 13px;
+    color: #d1c5e3;
+    line-height: 1.6;
+}
+
+.keyboard {
+    text-align: center;
+    margin: 12px 0;
+}
+
+.keyboard div {
+    display: flex;
+    justify-content: center;
+    gap: 5px;
+    margin: 5px 0;
+}
+
+kbd {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 7px;
+    background: #281542;
+    color: #ffffff;
+    border: 1px solid #b45aff;
+    box-shadow: 0 3px 0 #62349c;
+    font-size: 18px;
+}
+
+.tech-tags {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin: 20px 0;
+}
+
+.tech-tags span {
+    padding: 6px 12px;
+    border-radius: 20px;
+    border: 1px solid #00e5ff55;
+    color: #00e5ff;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+
+/* ==========================================
+   GAME OVER AND VICTORY
+   ========================================== */
+
+.danger-panel {
+    border-color: #ff3355;
+    box-shadow: 0 0 35px #ff335555;
+}
+
+.danger-panel .panel-title {
+    color: #ff4567;
+    text-shadow: 0 0 15px #ff3355;
+}
+
+.victory-panel {
+    border-color: #39ff88;
+    box-shadow: 0 0 35px #39ff8855;
+}
+
+.victory-panel .panel-title {
+    color: #39ff88;
+    text-shadow: 0 0 15px #39ff88;
+}
+
+.result-score {
+    font-size: 48px;
+    font-weight: 900;
+    color: #ffd500;
+    text-shadow: 0 0 20px #ffd50066;
+    margin: 15px 0;
+}
+
+
+/* ==========================================
+   RESPONSIVE DESIGN
+   ========================================== */
+
+@media (max-width: 550px) {
+
+    .sub-screen {
+        padding: 14px;
+    }
+
+    .arcade-panel {
+        padding: 20px;
+    }
+
+    .difficulty-grid {
+        gap: 8px;
+    }
+
+    .difficulty-card {
+        min-height: 110px;
+        padding: 14px 5px;
+    }
+
+    .difficulty-card strong {
+        font-size: 12px;
+    }
+
+    .difficulty-stars {
+        font-size: 17px;
+    }
+
+    .difficulty-card small {
+        font-size: 9px;
+    }
+
+}
+
+/* ==========================================
+   PAC-MIND GAMEPLAY SCREEN
+========================================== */
+
+#three-game-view {
+    position: fixed;
+    inset: 0;
+    z-index: 30;
+
+    flex-direction: column;
+    align-items: center;
+
+    padding: 24px 32px 16px;
+    box-sizing: border-box;
+
+    background: radial-gradient(
+        ellipse at center,
+        #140b30,
+        #050311 75%
+    );
+
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+.play-hud {
+    width: 100%;
+    max-width: 1100px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 15px;
+    flex-shrink: 0;
+}
+
+.play-stat {
+    min-width: 110px;
+
+    padding: 10px 20px;
+
+    border: 1px solid #9333ea;
+    border-radius: 12px;
+
+    background: #120a25;
+
+    box-shadow:
+        0 0 15px #9333ea33;
+
+    text-align: center;
+}
+
+.play-stat span {
+    display: block;
+
+    color: #c084fc;
+
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-bottom: 5px;
+}
+
+.play-stat strong {
+    color: #ffdd00;
+
+    font-size: 22px;
+    font-weight: 800;
+}
+
+#play-lives {
+    color: #ff3568;
+}
+
+#play-pause {
+    padding: 15px 22px;
+
+    background: #1c1038;
+    border: 1px solid #a855f7;
+    border-radius: 10px;
+
+    color: white;
+    font-weight: bold;
+    letter-spacing: 2px;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+#play-pause:hover {
+    background: #6b21a8;
+
+    box-shadow:
+        0 0 20px #a855f7;
+}
+
+#play-renderer {
+    flex: 1;
+    min-height: 0;
+
+    width: 100%;
+    max-width: 1100px;
+
+    overflow: hidden;
+
+    margin: 12px 0;
+    border-radius: 14px;
+
+    border: 1px solid #302060;
+}
+
+#play-renderer canvas {
+    display: block;
+}
+
+.play-ai-panel {
+    width: 100%;
+    max-width: 1100px;
+
+    flex-shrink: 0;
+
+    padding: 12px 20px;
+
+    box-sizing: border-box;
+
+    border: 1px solid #007bff;
+    border-radius: 12px;
+
+    background: #081325;
+
+    box-shadow:
+        0 0 18px #007bff33;
+}
+
+.play-ai-title {
+    color: #00d9ff;
+
+    font-size: 12px;
+    font-weight: bold;
+
+    letter-spacing: 2px;
+
+    margin-bottom: 12px;
+}
+
+.play-ai-stats {
+    display: flex;
+
+    justify-content: space-between;
+    gap: 15px;
+
+    flex-wrap: wrap;
+}
+
+.play-ai-stats span {
+    display: block;
+
+    color: #8a9bb8;
+
+    font-size: 10px;
+    letter-spacing: 1px;
+
+    margin-bottom: 5px;
+}
+
+.play-ai-stats strong {
+    color: #ffffff;
+
+    font-size: 14px;
+}
+
+#play-ai-status {
+    color: #42ff9c;
+}
+
+#play-prediction {
+    color: #ffdd00;
+}
+
+.play-controls {
+    margin-top: 12px;
+
+    color: #a78bca;
+
+    font-size: 10px;
+    letter-spacing: 2px;
+
+    text-align: center;
+}
+
+@media (max-width: 700px) {
+
+    #three-game-view {
+        padding: 10px;
+    }
+
+    .play-hud {
+        gap: 5px;
+        flex-wrap: wrap;
+    }
+
+    .play-stat {
+        min-width: 55px;
+        padding: 8px;
+    }
+
+    .play-stat strong {
+        font-size: 14px;
+    }
+
+    #play-pause {
+        padding: 10px;
+        font-size: 10px;
+    }
+
+    .play-ai-stats strong {
+        font-size: 12px;
+    }
+}
+
+/* LIFE LOST ANIMATION */
+
+#life-lost-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 100;
+
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(5, 3, 17, 0.85);
+    backdrop-filter: blur(5px);
+}
+
+.life-lost-content {
+    text-align: center;
+    animation: lifeLostAppear 0.3s ease-out;
+}
+
+.life-lost-content h1 {
+    color: #ff3568;
+    font-size: clamp(36px, 6vw, 72px);
+    font-weight: 900;
+    letter-spacing: 6px;
+
+    text-shadow:
+        0 0 20px #ff3568,
+        0 0 40px #ff356866;
+
+    margin-bottom: 20px;
+}
+
+.remaining-hearts {
+    color: #ff3568;
+    font-size: 45px;
+    letter-spacing: 10px;
+}
+
+.life-lost-content p {
+    color: white;
+    font-size: 15px;
+    letter-spacing: 4px;
+    margin: 20px 0;
+}
+
+.life-lost-content h2 {
+    color: #ffdd00;
+    font-size: 30px;
+    letter-spacing: 5px;
+
+    animation: readyBlink 0.6s infinite alternate;
+}
+
+@keyframes lifeLostAppear {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes readyBlink {
+    from {
+        opacity: 0.5;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
